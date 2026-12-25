@@ -282,6 +282,44 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .form-status.falha { color: var(--erro); }
 
 /* ── Rodapé ────────────────────────────────────────────────────────────── */
+/* Conquistas: cada dia lido recebe a fita; Semente, Raiz e Fruto acendem nos dias 1, 7 e 30 */
+.cal-grade { display: grid; grid-template: "cabeca calendario" auto "conquistas calendario" 1fr / minmax(0, 5fr) minmax(0, 7fr); gap: var(--e6) var(--e9); }
+.cal-cabeca { grid-area: cabeca; }
+.calendario { grid-area: calendario; }
+.conquistas { grid-area: conquistas; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+.cal-topo { display: flex; align-items: baseline; justify-content: space-between; gap: var(--e4); margin-bottom: var(--e5); }
+.cal-topo h3, .cal-topo p { margin: 0; }
+.cal-topo strong { font: 400 34px/1 var(--fonte-titulo); color: var(--acento); font-variant-numeric: lining-nums tabular-nums; }
+.cal-semana, .cal-dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.cal-semana { padding-bottom: var(--e2); color: var(--texto-3); font-size: 15px; }
+.cal-semana span { padding-left: var(--e3); }
+.cal-dia { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 74px; padding: var(--e2) var(--e3); border: 0; border-top: 1px solid var(--linha); background: none; color: var(--texto-3); font: 500 17px/1.3 var(--fonte-texto); font-variant-numeric: lining-nums tabular-nums; text-align: left; transition: color 240ms var(--ease) calc(var(--i, 0) * 12ms); }
+button.cal-dia { cursor: pointer; }
+button.cal-dia:hover, .cal-dia.feito { color: var(--texto); }
+.cal-dia::after { content: ""; position: absolute; right: var(--e3); top: 0; width: 10px; height: 28px; background: var(--fita); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform: scaleY(0); transform-origin: top; transition: transform 320ms var(--ease) calc(var(--i, 0) * 12ms); }
+.cal-dia.feito::after { transform: none; }
+.cal-dia[aria-pressed="true"] { background: var(--superficie-2); }
+.cal-fora { opacity: 0.5; }
+.cal-dia svg, .conquista svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cal-dia svg { width: 24px; height: 24px; }
+.cal-dia.feito svg, .conquista.ganha svg { color: var(--acento); }
+.cal-nota { margin: var(--e5) 0 0; font-size: 15px; color: var(--texto-3); }
+.conquista { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--e4); padding: var(--e4) 0; border-bottom: 1px solid var(--linha); color: var(--texto-3); }
+.conquista svg { width: 36px; height: 36px; transition: color 320ms var(--ease); }
+.conquista h3, .conquista p { margin: 0; }
+.conquista h3 { color: var(--texto-3); transition: color 320ms var(--ease); }
+.conquista p, .conquista-estado { font-size: 15px; color: var(--texto-3); }
+.conquista.ganha h3 { color: var(--texto); }
+.conquista.ganha .conquista-estado { color: var(--acento); }
+@media (max-width: 960px) {
+  .cal-grade { grid-template: "cabeca" auto "calendario" auto "conquistas" auto / minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .cal-semana span { padding-left: var(--e1); }
+  .cal-dia { min-height: 60px; padding: var(--e2) var(--e1); }
+  .cal-dia::after { right: var(--e2); width: 8px; height: 22px; }
+}
+
 /* Rodapé: menu em linhas grandes; a fita da marca desce no item apontado */
 .rodape { border-top: 1px solid var(--linha); padding-block: var(--e9) var(--e6); }
 .rodape-topo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--e8); }
