@@ -4,7 +4,9 @@
   if (!cal) return;
   const dias = [...cal.querySelectorAll("button[data-dia]")];
   const total = cal.querySelector("[data-cal-total]");
-  const conquistas = document.querySelectorAll(".conquista");
+  const conquistas = [...document.querySelectorAll(".conquista")];
+  const icone = cal.querySelector("[data-cal-icone]"), nome = cal.querySelector("[data-cal-nome]"), falta = cal.querySelector("[data-cal-falta]");
+  const titulo = (c) => c.querySelector("h3").textContent;
   cal.addEventListener("click", (e) => {
     const b = e.target.closest("button[data-dia]");
     if (!b) return;
@@ -19,5 +21,12 @@
       c.classList.toggle("ganha", n >= min);
       c.querySelector(".conquista-estado").textContent = n >= min ? "Conquistado" : `${n}/${min}`;
     });
+    // O espaço antes do dia 1 mostra a conquista atual e quanto falta para a próxima
+    const atual = conquistas.filter((c) => n >= Number(c.dataset.min)).pop();
+    const proxima = conquistas.find((c) => n < Number(c.dataset.min));
+    const resta = proxima ? Number(proxima.dataset.min) - n : 0;
+    icone.replaceChildren(atual.querySelector("svg").cloneNode(true));
+    nome.textContent = titulo(atual);
+    falta.textContent = proxima ? `${resta === 1 ? "Falta" : "Faltam"} ${resta} para ${titulo(proxima)}` : "Jornada concluída";
   });
 })();

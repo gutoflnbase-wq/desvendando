@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>document.documentElement.classList.add("js")</script>
   <title>Desvendando a Bíblia · Uma história da Bíblia por dia</title>
-  <meta name="description" content="Aplicativo devocional com uma história da Bíblia por dia, o que ela ensina e como viver isso hoje. Os 7 primeiros dias são gratuitos.">
+  <meta name="description" content="Em até dez minutos por dia, conheça uma história da Bíblia, entenda o que ela dizia às pessoas daquele tempo e escolha uma atitude para hoje. Os dias 1 a 7 são gratuitos.">
   <meta property="og:title" content="Desvendando a Bíblia">
-  <meta property="og:description" content="Aplicativo devocional com uma história da Bíblia por dia, o que ela ensina e como viver isso hoje. Os 7 primeiros dias são gratuitos.">
+  <meta property="og:description" content="Em até dez minutos por dia, conheça uma história da Bíblia, entenda o que ela dizia às pessoas daquele tempo e escolha uma atitude para hoje. Os dias 1 a 7 são gratuitos.">
   <meta property="og:image" content="https://gutoflnbase-wq.github.io/desvendando/assets/frames/poster.jpg">
   <meta property="og:url" content="https://gutoflnbase-wq.github.io/desvendando/">
   <meta property="og:locale" content="pt_BR">
@@ -25,6 +25,7 @@
   <a href="#inicio" class="marca" aria-label="Desvendando a Bíblia, início"><img src="assets/logo.png" alt="Desvendando a Bíblia" class="marca-logo" width="1056" height="128"></a>
   <nav class="menu" id="menu" aria-label="Seções">
     <a href="#leitura">A leitura</a>
+    <a href="#trilhas">Trilhas</a>
     <a href="#proverbios">Provérbios</a>
     <a href="#comecar">Preço</a>
   </nav>
@@ -45,12 +46,13 @@
       <div class="cine-progresso" aria-hidden="true"></div>
 
       <div class="momento momento--primeiro ativo" data-de="0" data-ate="0.17" data-lado="esquerda">
-        <h1>Uma história da Bíblia por dia</h1>
-        <p class="apoio">Explicada em palavras simples, com os 7 primeiros dias gratuitos</p>
+        <h1>Como viver hoje o que você lê na Bíblia?</h1>
+        <p class="apoio">Se você já saiu da igreja querendo entender melhor uma passagem, comece por aqui. Em até dez minutos por dia, você conhece a história, entende o que ela dizia às pessoas daquele tempo e descobre uma atitude para praticar hoje.</p>
         <div class="acoes">
-          <a href="https://desvendando-a-biblia-app.lovable.app/" class="botao">Começar a primeira leitura</a>
-          <a href="#leitura" class="botao botao--secundario">Ver uma leitura</a>
+          <a href="https://desvendando-a-biblia-app.lovable.app/" class="botao">Começar minha leitura gratuita</a>
+          <a href="#leitura" class="link link--acao">Ver Davi e Golias</a>
         </div>
+        <p class="nota-gratis">As leituras dos dias 1 a 7 são gratuitas.</p>
       </div>
       <div class="momento momento--direita" data-de="0.2" data-ate="0.45" data-lado="direita">
         <p class="destaque">O contexto vem junto com a história</p>
@@ -58,99 +60,103 @@
       </div>
       <!-- 0.45 a 0.78: pausa, a imagem do mar entre as páginas fica sozinha -->
       <div class="momento" data-de="0.78" data-ate="1" data-lado="esquerda">
-        <p class="destaque">Provérbios para levar no dia</p>
-        <p class="apoio">“A resposta suave desvia o furor, mas a palavra pesada faz a ira aumentar.” Provérbios 15:1</p>
-        <a href="https://desvendando-a-biblia-app.lovable.app/proverbios" class="botao">Ler os Provérbios</a>
+        <p class="destaque">Depois do contexto, a passagem encontra o seu dia</p>
+        <p class="apoio">Veja como isso acontece em uma história que você talvez já conheça.</p>
       </div>
     </div>
   </section>
 
-  <section class="secao" data-secao="frase" aria-label="Da leitura para o dia">
-    <div class="contem" data-revelar>
-      <p class="frase-grande">Leia a história do bom samaritano. <span class="tom">Entenda o que ela significa e aplique na sua rotina com o nosso resumo.</span></p>
-      <p>Cada leitura conta a história, mostra o ensinamento e sugere atitudes para o mesmo dia.</p>
+  <section id="leitura" class="secao" data-secao="leitura" aria-label="Uma leitura por dentro">
+    <div class="contem">
+      <div class="leitor">
+        <div class="leitor-historias" role="group" aria-label="Escolha a história"><button type="button" data-historia="davi" aria-pressed="true">Davi e Golias</button><button type="button" data-historia="mar" aria-pressed="false">O caminho pelo mar</button><button type="button" data-historia="pedro" aria-pressed="false">Pedro pede ajuda</button></div>
+        <article class="pagina aberta" data-historia="davi" aria-labelledby="pergunta-davi">
+          <figure class="cena"><div class="camera"><img src="assets/img/historia-davi.webp" alt="Davi, visto de costas com a funda na mão, diante de Golias no vale" width="720" height="900" loading="lazy" decoding="async"><span class="poeira" aria-hidden="true"></span></div></figure>
+          <div class="leitura-texto">
+            <p class="ref">Davi e Golias · 1 Samuel 17:17–50</p>
+            <h2 id="pergunta-davi">Por que Davi tirou a armadura?</h2>
+            <div class="abas" role="tablist" aria-label="Partes da leitura"><button type="button" role="tab" id="aba-davi-historia" aria-controls="texto-davi-historia" aria-selected="true" data-parte="historia">A história</button><button type="button" role="tab" id="aba-davi-ensina" aria-controls="texto-davi-ensina" aria-selected="false" tabindex="-1" data-parte="ensina">O que essa história ensina</button><button type="button" role="tab" id="aba-davi-viver" aria-controls="texto-davi-viver" aria-selected="false" tabindex="-1" data-parte="viver">Como viver isso hoje</button></div>
+            <div class="partes">
+            <section class="parte aberta" role="tabpanel" id="texto-davi-historia" aria-labelledby="aba-davi-historia" data-parte="historia"><h3>A história</h3><p>Davi foi ao acampamento levar comida aos irmãos e ouviu Golias desafiar Israel. Saul, o rei, ofereceu a própria armadura ao jovem pastor. Davi tentou andar com ela e a tirou. Não estava acostumado. Foi ao vale como pastor, com a funda que já conhecia.</p></section>
+            <section class="parte" role="tabpanel" id="texto-davi-ensina" aria-labelledby="aba-davi-ensina" data-parte="ensina"><h3>O que essa história ensina</h3><p>Volte ao que Davi diz diante de Golias. Para ele, a batalha pertence ao Senhor. Pouco antes, havia contado a Saul como Deus o guardara enquanto cuidava do rebanho. É essa confiança que ele leva para o vale.</p></section>
+            <section class="parte" role="tabpanel" id="texto-davi-viver" aria-labelledby="aba-davi-viver" data-parte="viver"><h3>Como viver isso hoje</h3><p>Tem uma conversa que você vem adiando por medo? Lembre-se de uma ocasião em que Deus lhe deu coragem. Faça uma oração e dê um primeiro passo simples. Pode ser uma mensagem perguntando: ‘Você tem um tempo para conversarmos hoje?’</p></section>
+            </div>
+          </div>
+        </article>
+        <article class="pagina" data-historia="mar" aria-labelledby="pergunta-mar">
+          <figure class="cena"><div class="camera"><img src="assets/img/historia-mar.webp" alt="Caminho de terra seca entre duas paredes de água do mar" width="720" height="900" loading="lazy" decoding="async"></div></figure>
+          <div class="leitura-texto">
+            <p class="ref">O caminho pelo mar · Êxodo 14:10–31</p>
+            <h2 id="pergunta-mar">Por que o povo teve medo na beira do mar?</h2>
+            <div class="abas" role="tablist" aria-label="Partes da leitura"><button type="button" role="tab" id="aba-mar-historia" aria-controls="texto-mar-historia" aria-selected="true" data-parte="historia">A história</button><button type="button" role="tab" id="aba-mar-ensina" aria-controls="texto-mar-ensina" aria-selected="false" tabindex="-1" data-parte="ensina">O que essa história ensina</button><button type="button" role="tab" id="aba-mar-viver" aria-controls="texto-mar-viver" aria-selected="false" tabindex="-1" data-parte="viver">Como viver isso hoje</button></div>
+            <div class="partes">
+            <section class="parte aberta" role="tabpanel" id="texto-mar-historia" aria-labelledby="aba-mar-historia" data-parte="historia"><h3>A história</h3><p>O povo que tinha saído do Egito viu os carros do faraó se aproximando. À frente estava o mar. Com medo, muitos perguntaram a Moisés por que os havia levado até ali.</p><p>Moisés pediu que confiassem em Deus. Então veio a ordem de seguir. O vento abriu caminho pelas águas, e os israelitas atravessaram em terra seca.</p></section>
+            <section class="parte" role="tabpanel" id="texto-mar-ensina" aria-labelledby="aba-mar-ensina" data-parte="ensina"><h3>O que essa história ensina</h3><p>Houve um momento para esperar e outro para caminhar. O medo acompanhou o povo até a beira da água, mas não decidiu seu próximo passo.</p></section>
+            <section class="parte" role="tabpanel" id="texto-mar-viver" aria-labelledby="aba-mar-viver" data-parte="viver"><h3>Como viver isso hoje</h3><ul><li>Dê nome ao que hoje parece sem saída</li><li>Peça companhia para uma conversa difícil</li><li>Faça a parte da tarefa que já está ao seu alcance</li></ul></section>
+            </div>
+          </div>
+        </article>
+        <article class="pagina" data-historia="pedro" aria-labelledby="pergunta-pedro">
+          <figure class="cena"><div class="camera"><img src="assets/img/historia-pedro.webp" alt="Pedro dentro do mar agitado, segurando a mão estendida de Jesus" width="720" height="900" loading="lazy" decoding="async"></div></figure>
+          <div class="leitura-texto">
+            <p class="ref">Pedro pede ajuda · Mateus 14:22–33</p>
+            <h2 id="pergunta-pedro">Por que Pedro começou a afundar?</h2>
+            <div class="abas" role="tablist" aria-label="Partes da leitura"><button type="button" role="tab" id="aba-pedro-historia" aria-controls="texto-pedro-historia" aria-selected="true" data-parte="historia">A história</button><button type="button" role="tab" id="aba-pedro-ensina" aria-controls="texto-pedro-ensina" aria-selected="false" tabindex="-1" data-parte="ensina">O que essa história ensina</button><button type="button" role="tab" id="aba-pedro-viver" aria-controls="texto-pedro-viver" aria-selected="false" tabindex="-1" data-parte="viver">Como viver isso hoje</button></div>
+            <div class="partes">
+            <section class="parte aberta" role="tabpanel" id="texto-pedro-historia" aria-labelledby="aba-pedro-historia" data-parte="historia"><h3>A história</h3><p>De madrugada, os discípulos viram Jesus caminhando sobre o mar. Pedro pediu para ir ao seu encontro e saiu do barco.</p><p>Quando reparou no vento, teve medo e começou a afundar. Pediu socorro. Jesus estendeu a mão, segurou Pedro e subiu com ele no barco.</p></section>
+            <section class="parte" role="tabpanel" id="texto-pedro-ensina" aria-labelledby="aba-pedro-ensina" data-parte="ensina"><h3>O que essa história ensina</h3><p>Até quem teve coragem para começar pode precisar de ajuda no meio do caminho. Pedro encontrou palavras para pedir socorro.</p></section>
+            <section class="parte" role="tabpanel" id="texto-pedro-viver" aria-labelledby="aba-pedro-viver" data-parte="viver"><h3>Como viver isso hoje</h3><ul><li>Conte a alguém onde você travou</li><li>Aceite uma ajuda que tem recusado por vergonha</li><li>Faça uma oração simples sobre seu medo</li></ul></section>
+            </div>
+          </div>
+        </article>
+      </div>
+      <aside class="reflexao" aria-labelledby="reflexao-titulo">
+        <h3 id="reflexao-titulo">O que essa passagem fez você lembrar?</h3>
+        <p>No aplicativo, você pode escrever sobre uma situação sua e receber uma reflexão que leva em conta o que você contou e a passagem do dia. <span>A reflexão usa inteligência artificial e é opcional.</span></p>
+      </aside>
     </div>
   </section>
 
-  <section id="leitura" class="secao" data-secao="leitura">
+  <section id="trilhas" class="secao" data-secao="amanha">
     <div class="contem">
-      <h2 data-revelar>Uma leitura por dentro</h2>
-      <div class="leitor" data-revelar>
-        <div class="leitor-historias" role="group" aria-label="Escolha a história"><button type="button" data-historia="davi" aria-pressed="true">Davi e Golias<small>1 Samuel 17:17–50</small></button><button type="button" data-historia="mar" aria-pressed="false">O caminho pelo mar<small>Êxodo 14:10–31</small></button><button type="button" data-historia="pedro" aria-pressed="false">Pedro pede ajuda<small>Mateus 14:22–33</small></button></div>
-        <div class="leitor-livro">
-          <div class="leitor-partes" role="group" aria-label="Parte da leitura">
-            <button type="button" data-parte="historia" aria-pressed="true">A história</button>
-            <button type="button" data-parte="ensina" aria-pressed="false">O que essa história ensina</button>
-            <button type="button" data-parte="viver" aria-pressed="false">Como viver isso hoje</button>
-          </div>
-          <div class="leitor-paginas" aria-live="polite">
-          <article class="pagina aberta" data-historia="davi" aria-label="Davi e Golias">
-            <figure class="cena"><img src="assets/img/historia-davi.webp" alt="Davi, visto de costas com a funda na mão, diante de Golias no vale" width="720" height="900" loading="lazy" decoding="async"></figure>
-            <section class="parte aberta" data-parte="historia"><h3>Davi e Golias</h3><p>Davi, filho de Jessé, era um jovem pastor que levou alimentos aos irmãos no exército de Israel. No vale de Elá, ouviu o guerreiro Golias desafiar o povo.</p><p>Davi confiou no Deus de Israel e afirmou que a batalha pertencia ao Senhor. Escolheu cinco pedras lisas e, com sua funda, atingiu o gigante e o venceu.</p></section>
-            <section class="parte" data-parte="ensina"><h3>O que essa história ensina</h3><p class="ensino">A vitória veio de Deus, não da força de Davi. A fé nos chama a confiar no Senhor, sem tratar coragem como garantia de sucesso.</p></section>
-            <section class="parte" data-parte="viver"><h3>Como viver isso hoje</h3><ul><li>Ore entregando a Deus um desafio concreto</li><li>Lembre-se de um cuidado de Deus e agradeça</li><li>Dê um passo responsável sem depender de parecer mais forte que os outros</li></ul></section>
-          </article>
-          <article class="pagina" data-historia="mar" aria-label="O caminho pelo mar">
-            <figure class="cena"><img src="assets/img/historia-mar.webp" alt="Caminho de terra seca entre duas paredes de água do mar" width="720" height="900" loading="lazy" decoding="async"></figure>
-            <section class="parte aberta" data-parte="historia"><h3>O caminho pelo mar</h3><p>O povo que tinha saído do Egito viu os carros do faraó se aproximando. À frente estava o mar. Com medo, muitos perguntaram a Moisés por que os havia levado até ali.</p><p>Moisés pediu que confiassem em Deus. Então veio a ordem de seguir. O vento abriu caminho pelas águas, e os israelitas atravessaram em terra seca.</p></section>
-            <section class="parte" data-parte="ensina"><h3>O que essa história ensina</h3><p class="ensino">Houve um momento para esperar e outro para caminhar. O medo acompanhou o povo até a beira da água, mas não decidiu seu próximo passo.</p></section>
-            <section class="parte" data-parte="viver"><h3>Como viver isso hoje</h3><ul><li>Dê nome ao que hoje parece sem saída</li><li>Peça companhia para uma conversa difícil</li><li>Faça a parte da tarefa que já está ao seu alcance</li></ul></section>
-          </article>
-          <article class="pagina" data-historia="pedro" aria-label="Pedro pede ajuda">
-            <figure class="cena"><img src="assets/img/historia-pedro.webp" alt="Pedro dentro do mar agitado, segurando a mão estendida de Jesus" width="720" height="900" loading="lazy" decoding="async"></figure>
-            <section class="parte aberta" data-parte="historia"><h3>Pedro pede ajuda</h3><p>De madrugada, os discípulos viram Jesus caminhando sobre o mar. Pedro pediu para ir ao seu encontro e saiu do barco.</p><p>Quando reparou no vento, teve medo e começou a afundar. Pediu socorro. Jesus estendeu a mão, segurou Pedro e subiu com ele no barco.</p></section>
-            <section class="parte" data-parte="ensina"><h3>O que essa história ensina</h3><p class="ensino">Até quem teve coragem para começar pode precisar de ajuda no meio do caminho. Pedro encontrou palavras para pedir socorro.</p></section>
-            <section class="parte" data-parte="viver"><h3>Como viver isso hoje</h3><ul><li>Conte a alguém onde você travou</li><li>Aceite uma ajuda que tem recusado por vergonha</li><li>Faça uma oração simples sobre seu medo</li></ul></section>
-          </article>
-          </div>
+      <div class="amanha-cabeca" data-revelar>
+        <h2>Amanhã, a próxima leitura já está preparada.</h2>
+        <p>Um dia você acompanha Davi no vale. Em outro, vê Pedro pedir ajuda. Cada estudo traz uma passagem, o contexto para entendê-la e uma atitude para experimentar no seu dia.</p>
+      </div>
+      <p class="trilhas-chamada" data-revelar>Escolha a trilha que mais combina com o seu momento. <span>Cada uma tem 30 dias.</span></p>
+      <ul class="trilhas" data-revelar>
+        <li><a class="trilha" href="https://desvendando-a-biblia-app.lovable.app/">
+          <span class="trilha-foto"><img src="assets/img/trilha-devocional.webp" alt="Pai abraçando o filho que voltou para casa" width="720" height="480" loading="lazy" decoding="async"></span>
+          <span class="trilha-texto"><strong>Devocional do dia</strong><span class="trilha-exemplo">O filho pródigo <small>Lucas 15:11–32</small></span><span class="trilha-linha">O filho gasta a herança longe de casa. Na volta, o pai o recebe com um abraço.</span></span>
+        </a></li>
+        <li><a class="trilha" href="https://desvendando-a-biblia-app.lovable.app/homens">
+          <span class="trilha-foto"><img src="assets/img/trilha-coragem.webp" alt="Daniel orando na cova, ao lado de dois leões" width="720" height="480" loading="lazy" decoding="async"></span>
+          <span class="trilha-texto"><strong>Fé e Coragem</strong><span class="trilha-exemplo">Daniel na cova dos leões <small>Daniel 6:4–27</small></span><span class="trilha-linha">Uma lei proibia fazer pedidos a Deus. Daniel continuou orando.</span></span>
+        </a></li>
+        <li><a class="trilha" href="https://desvendando-a-biblia-app.lovable.app/mulheres">
+          <span class="trilha-foto"><img src="assets/img/trilha-cuidado.webp" alt="Rute e Noemi caminhando de mãos dadas na estrada para Belém" width="720" height="480" loading="lazy" decoding="async"></span>
+          <span class="trilha-texto"><strong>Cuidado e Sabedoria</strong><span class="trilha-exemplo">Rute e Noemi <small>Rute 1:3–18</small></span><span class="trilha-linha">Noemi voltava para Belém. Rute decidiu que ela não iria sozinha.</span></span>
+        </a></li>
+      </ul>
+
+      <div id="proverbios" class="proverbio" data-revelar>
+        <figure><blockquote>O amigo ama em todo tempo, e o irmão nasce para a adversidade.</blockquote><figcaption>Provérbios 17:17</figcaption></figure>
+        <div>
+          <p>Pensou em um amigo que anda mais quieto? Mande uma mensagem com uma oferta concreta: ‘Posso te ligar hoje à noite?’</p>
+          <a href="https://desvendando-a-biblia-app.lovable.app/proverbios" class="link link--acao">Ler outros Provérbios</a>
         </div>
       </div>
-    </div>
-  </section>
 
-  <figure class="foto-cheia" data-secao="foto">
-    <img src="assets/img/foto-cheia.jpg" alt="Bíblia aberta sobre a mesa de madeira, com a fita vermelha marcando a página" loading="lazy">
-  </figure>
-
-  <section id="proverbios" class="secao" data-secao="proverbios">
-    <div class="contem">
-      <h2 data-revelar>Provérbios para a decisão, a amizade e o dinheiro</h2>
-      <ul class="proverbios">
-        <li class="proverbio" data-revelar><p class="ref">Provérbios 15:22</p><div><blockquote>Os planos fracassam quando não há bom conselho; mas com abundância de conselheiros eles se confirmam.</blockquote><div class="licao"><p class="hoje"><span>O que esse provérbio ensina</span> Ninguém enxerga tudo sozinho. Ouvir pessoas sábias antes de decidir mostra o que faltava no plano.</p><p class="hoje"><span>Aplicando na sua vida</span> Pergunte a alguém experiente o que você está deixando de considerar.</p></div></div></li>
-        <li class="proverbio" data-revelar><p class="ref">Provérbios 17:17</p><div><blockquote>O amigo ama em todo tempo, e o irmão nasce para a adversidade.</blockquote><div class="licao"><p class="hoje"><span>O que esse provérbio ensina</span> A amizade verdadeira não depende da ocasião. É na hora difícil que ela mais aparece.</p><p class="hoje"><span>Aplicando na sua vida</span> Mande uma mensagem para um amigo que está passando por uma fase difícil.</p></div></div></li>
-        <li class="proverbio" data-revelar><p class="ref">Provérbios 13:11</p><div><blockquote>A riqueza ganha sem esforço será perdida; mas aquele que a obtém pelas próprias mãos terá cada vez mais.</blockquote><div class="licao"><p class="hoje"><span>O que esse provérbio ensina</span> O que vem sem esforço costuma ir embora. O que se junta com trabalho e paciência vai crescendo.</p><p class="hoje"><span>Aplicando na sua vida</span> Anote por uma semana os pequenos gastos que passam despercebidos.</p></div></div></li>
-      </ul>
-      <a href="https://desvendando-a-biblia-app.lovable.app/proverbios" class="link">Ler os estudos de Provérbios</a>
-    </div>
-  </section>
-
-  <section id="trilhas" class="secao" data-secao="lista">
-    <div class="contem lista-grade">
-      <div class="lista-cabeca" data-revelar>
-        <h2>Três trilhas de leitura</h2>
-        <p>Você acompanha uma ou as três, no seu ritmo.</p>
-      </div>
-      <div data-revelar>
-        <ul class="itens">
-          <li class="item"><div><h3>Devocional do dia</h3><p>Davi e Golias, Jonas em Nínive, Pedro sobre as águas</p></div><span class="preco">30 dias</span></li>
-          <li class="item"><div><h3>Fé e Coragem, para homens</h3><p>Salomão pede sabedoria, Gideão, Jônatas e Davi</p></div><span class="preco">30 dias</span></li>
-          <li class="item"><div><h3>Cuidado e Sabedoria, para mulheres</h3><p>Rute e Noemi, Maria Madalena no jardim, a casa de Lídia</p></div><span class="preco">30 dias</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="conquistas" class="secao" data-secao="conquistas">
-    <div class="contem cal-grade">
+      <div id="conquistas" class="cal-grade">
       <div class="cal-cabeca" data-revelar>
-        <h2>Um mês de histórias, dia por dia</h2>
+        <h3>Um mês de histórias, dia por dia</h3>
         <p>Cada história concluída conta para a próxima conquista.</p>
       </div>
       <div class="calendario" data-revelar>
-        <div class="cal-topo"><h3>Janeiro de 2027</h3><p aria-live="polite"><strong data-cal-total>7</strong> de 30 histórias</p></div>
+        <div class="cal-topo"><h3>Janeiro de 2027</h3><p><strong data-cal-total>7</strong> de 30 histórias</p></div>
         <div class="cal-semana" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
         <div class="cal-dias" role="group" aria-label="Escolha até que dia a leitura foi feita">
-            <span class="cal-vazio" style="grid-column: span 5"></span>
+            <div class="cal-agora" aria-live="polite"><span data-cal-icone><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="M12 7c2-3 5-3 6-2-1 2.500-3.500 3-6 2Z"/><path d="M4 12h16"/><path d="M12 13v8M12 14c-1 3-4 3-6 6M12 14c1 3 4 3 6 6"/></svg></span><p><strong data-cal-nome>Raiz</strong><span data-cal-falta>Faltam 23 para Fruto</span></p></div>
             <button type="button" class="cal-dia feito marco" data-dia="1" style="--i:1" aria-label="1 de janeiro, conquista Semente" aria-pressed="false"><span>1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4 6 7 6 10.4a6 6 0 0 1-12 0C6 10 8 7 12 3Z"/><path d="M12 10v6"/></svg></button>
             <button type="button" class="cal-dia feito" data-dia="2" style="--i:2" aria-label="2 de janeiro" aria-pressed="false"><span>2</span></button>
             <button type="button" class="cal-dia feito" data-dia="3" style="--i:3" aria-label="3 de janeiro" aria-pressed="false"><span>3</span></button>
@@ -182,14 +188,33 @@
             <button type="button" class="cal-dia" data-dia="29" style="--i:29" aria-label="29 de janeiro" aria-pressed="false"><span>29</span></button>
             <button type="button" class="cal-dia marco" data-dia="30" style="--i:30" aria-label="30 de janeiro, conquista Fruto" aria-pressed="false"><span>30</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.500" r="6"/><path d="M12 8.500C12 6 13 4 15 3"/><path d="M12 8c-2-3-5-3-6-2 1 2.500 3.500 3 6 2Z"/></svg></button>
             <span class="cal-dia cal-fora"><span>31</span></span>
+            <p class="cal-dica">Toque em um dia para ver as conquistas</p>
         </div>
-        <p class="cal-nota">Exemplo de quem começa em 1º de janeiro e lê uma história por dia. Toque em um dia para ver as conquistas.</p>
+        <p class="cal-nota">Exemplo de quem começa em 1º de janeiro e lê uma história por dia.</p>
       </div>
       <ul class="conquistas" data-revelar>
           <li class="conquista ganha" data-min="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 4 6 7 6 10.4a6 6 0 0 1-12 0C6 10 8 7 12 3Z"/><path d="M12 10v6"/></svg><div><h3>Semente</h3><p>1 história</p></div><span class="conquista-estado">Conquistado</span></li>
           <li class="conquista ganha" data-min="7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10"/><path d="M12 7c2-3 5-3 6-2-1 2.500-3.500 3-6 2Z"/><path d="M4 12h16"/><path d="M12 13v8M12 14c-1 3-4 3-6 6M12 14c1 3 4 3 6 6"/></svg><div><h3>Raiz</h3><p>7 histórias</p></div><span class="conquista-estado">Conquistado</span></li>
           <li class="conquista" data-min="30"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14.500" r="6"/><path d="M12 8.500C12 6 13 4 15 3"/><path d="M12 8c-2-3-5-3-6-2 1 2.500 3.500 3 6 2Z"/></svg><div><h3>Fruto</h3><p>30 histórias</p></div><span class="conquista-estado">7/30</span></li>
       </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="comecar" class="secao" data-secao="oferta">
+    <div class="contem oferta-grade">
+      <div data-revelar>
+        <h2>Comece pela leitura de hoje.</h2>
+        <p>Experimente os primeiros sete dias de leitura gratuitamente. Se quiser continuar, a assinatura mensal dá acesso às leituras a partir do dia 8.</p>
+      </div>
+      <div data-revelar>
+        <p class="valor">R$ 19,90 <span>por mês</span></p>
+        <div class="acoes">
+          <a class="botao" href="https://desvendando-a-biblia-app.lovable.app/">Começar minha leitura gratuita</a>
+          <a class="link link--acao" data-whats hidden href="#comecar">Tirar dúvida no WhatsApp</a>
+        </div>
+        <p class="oferta-nota">As leituras gratuitas já estão abertas no aplicativo. Lançamento em 1º de janeiro de 2027.</p>
+      </div>
     </div>
   </section>
 
@@ -198,29 +223,10 @@
       <h2 data-revelar>Antes da primeira leitura</h2>
       <div data-revelar>
         <details class="pergunta"><summary>O que é gratuito</summary><p>As leituras dos dias 1 a 7. A partir do dia 8, elas são liberadas para assinantes.</p></details>
+        <details class="pergunta"><summary>Como o estudo acompanha a minha semana</summary><p>Você lê uma passagem por dia, entende o contexto e escolhe uma atitude, e assim complementa durante a semana o que aprende na igreja.</p></details>
         <details class="pergunta"><summary>Quanto tempo leva por dia</summary><p>Até dez minutos para ler, refletir e escolher uma atitude.</p></details>
-        <details class="pergunta"><summary>Como funciona a reflexão com IA</summary><p>Você escreve o que a história despertou. A inteligência artificial responde ao que você escreveu, levando em conta a passagem do dia. É opcional.</p></details>
+        <details class="pergunta"><summary>Como funciona a reflexão com IA</summary><p>Você escreve o que a história despertou. A inteligência artificial responde ao que você escreveu, levando em conta a passagem do dia. É opcional e pede uma conta no aplicativo.</p></details>
         <details class="pergunta"><summary>Qual tradução da Bíblia é usada</summary><p>Os versículos de Provérbios são da Bíblia Livre, edição de 2018.</p></details>
-      </div>
-    </div>
-  </section>
-
-  <section id="comecar" class="secao" data-secao="visita">
-    <div class="contem visita-grade">
-      <div data-revelar>
-        <h2>Comece o ano com a sua primeira leitura</h2>
-        <div class="acoes">
-          <a class="botao" href="https://desvendando-a-biblia-app.lovable.app/">Começar a primeira leitura</a>
-          <a class="botao botao--secundario" data-whats hidden href="#comecar">Tirar dúvida no WhatsApp</a>
-        </div>
-      </div>
-      <div data-revelar>
-        <p class="valor">R$ 19,90 <span>por mês</span></p>
-        <dl class="fatos">
-          <dt>Dias 1 a 7</dt><dd>Gratuitos</dd>
-          <dt>Do dia 8 em diante</dt><dd>Com assinatura</dd>
-          <dt>Lançamento</dt><dd>1º de janeiro de 2027</dd>
-        </dl>
       </div>
     </div>
   </section>
@@ -236,8 +242,8 @@
       <nav aria-label="Rodapé"><ul class="rodape-menu">
         <li><a href="https://desvendando-a-biblia-app.lovable.app/"><span class="rodape-nome">Devocional do dia</span><span class="rodape-nota">Até dez minutos</span></a></li>
         <li><a href="https://desvendando-a-biblia-app.lovable.app/proverbios"><span class="rodape-nome">Provérbios</span><span class="rodape-nota">Conselhos para o dia</span></a></li>
-        <li><a href="https://desvendando-a-biblia-app.lovable.app/homens"><span class="rodape-nome">Fé e Coragem</span><span class="rodape-nota">Trilha para homens</span></a></li>
-        <li><a href="https://desvendando-a-biblia-app.lovable.app/mulheres"><span class="rodape-nome">Cuidado e Sabedoria</span><span class="rodape-nota">Trilha para mulheres</span></a></li>
+        <li><a href="https://desvendando-a-biblia-app.lovable.app/homens"><span class="rodape-nome">Fé e Coragem</span><span class="rodape-nota">Davi, Daniel e Zaqueu</span></a></li>
+        <li><a href="https://desvendando-a-biblia-app.lovable.app/mulheres"><span class="rodape-nome">Cuidado e Sabedoria</span><span class="rodape-nota">Rute, Ester e Débora</span></a></li>
         <li><a href="#comecar"><span class="rodape-nome">Assinatura</span><span class="rodape-nota">R$ 19,90 por mês</span></a></li>
       </ul></nav>
     </div>

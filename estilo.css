@@ -36,7 +36,7 @@
   --raio-foto: 2px;          /* fotos: quase reto */
   --gutter: clamp(20px, 5vw, 64px);
   --largura: 1280px;
-  --secao-y: clamp(96px, 14vh, 176px);
+  --secao-y: clamp(56px, 9vh, 88px);
   --ease: cubic-bezier(.2, .7, .1, 1);
   --rapido: 160ms;
   --medio: 600ms;
@@ -201,23 +201,6 @@ html:not(.js) .momento:last-child, html.estatico .momento:last-child { margin-bo
 .item p { margin: 0; font-size: 16px; }
 .preco { font-variant-numeric: tabular-nums lining-nums; color: var(--texto); white-space: nowrap; padding-top: var(--e1); }
 
-/* foto-cheia: pausa visual de ponta a ponta, sem legenda */
-.foto-cheia { margin: 0; height: clamp(420px, 82svh, 920px); overflow: hidden; }
-/* As quatro bordas se dissolvem no fundo da página, em curva suave para não marcar onde o degradê começa */
-.foto-cheia img { --fx: 24%; --fy: 26%; }
-.cena img { --fx: 26%; --fy: 20%; }
-.pagina[data-historia="mar"] .cena img { --fx: 34%; --fy: 38%; } /* céu claro pede fusão mais longa */
-.foto-cheia img, .cena img {
-  width: 100%; height: 100%; object-fit: cover;
-  --h: transparent 0%, color-mix(in srgb, var(--mascara) 8%, transparent) calc(var(--fx) * .2), color-mix(in srgb, var(--mascara) 30%, transparent) calc(var(--fx) * .42), color-mix(in srgb, var(--mascara) 70%, transparent) calc(var(--fx) * .7), var(--mascara) var(--fx);
-  --v: transparent 0%, color-mix(in srgb, var(--mascara) 8%, transparent) calc(var(--fy) * .2), color-mix(in srgb, var(--mascara) 30%, transparent) calc(var(--fy) * .42), color-mix(in srgb, var(--mascara) 70%, transparent) calc(var(--fy) * .7), var(--mascara) var(--fy);
-  -webkit-mask-image: linear-gradient(to right, var(--h)), linear-gradient(to left, var(--h)), linear-gradient(to bottom, var(--v)), linear-gradient(to top, var(--v));
-  mask-image: linear-gradient(to right, var(--h)), linear-gradient(to left, var(--h)), linear-gradient(to bottom, var(--v)), linear-gradient(to top, var(--v));
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
-/* No celular a foto fica mais larga, para a Bíblia caber inteira e o degradê cair fora das páginas */
-@media (max-width: 760px) { .foto-cheia { height: auto; aspect-ratio: 3 / 2; margin-block: var(--e6); } .foto-cheia img { --fx: 20%; --fy: 24%; } }
-
 /* dupla: foto grande ao lado do texto */
 .dupla-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--e9); align-items: center; }
 .dupla--invertida .dupla-grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
@@ -298,7 +281,12 @@ button.cal-dia { cursor: pointer; }
 button.cal-dia:hover, .cal-dia.feito { color: var(--texto); }
 .cal-dia::after { content: ""; position: absolute; right: var(--e3); top: 0; width: 10px; height: 28px; background: var(--fita); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform: scaleY(0); transform-origin: top; transition: transform 320ms var(--ease) calc(var(--i, 0) * 12ms); }
 .cal-dia.feito::after { transform: none; }
-.cal-dia[aria-pressed="true"] { background: var(--superficie-2); }
+.cal-dia[aria-pressed="true"] { color: var(--acento); }
+.cal-agora { grid-column: span 5; display: flex; align-items: center; gap: var(--e4); padding-left: var(--e3); }
+.cal-agora svg { display: block; width: 48px; height: 48px; fill: none; stroke: var(--acento); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+.cal-agora p { margin: 0; font-size: 15px; line-height: 1.3; color: var(--texto-2); }
+.cal-agora strong { display: block; font: 400 24px/1.2 var(--fonte-titulo); color: var(--texto); }
+.cal-dica { grid-column: span 6; align-self: center; margin: 0; padding-left: var(--e3); font-size: 15px; color: var(--texto-2); }
 .cal-fora { opacity: 0.5; }
 .cal-dia svg, .conquista svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .cal-dia svg { width: 24px; height: 24px; }
@@ -315,9 +303,22 @@ button.cal-dia:hover, .cal-dia.feito { color: var(--texto); }
   .cal-grade { grid-template: "cabeca" auto "calendario" auto "conquistas" auto / minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
+  .cal-grade { gap: var(--e5); }
+  .cal-topo { margin-bottom: var(--e3); }
+  .cal-topo strong { font-size: 28px; }
   .cal-semana span { padding-left: var(--e1); }
-  .cal-dia { min-height: 60px; padding: var(--e2) var(--e1); }
-  .cal-dia::after { right: var(--e2); width: 8px; height: 22px; }
+  .cal-dia { min-height: 46px; padding: 6px var(--e1); font-size: 16px; }
+  .cal-dia::after { right: 6px; width: 8px; height: 18px; }
+  .cal-dia svg { position: absolute; right: 1px; bottom: 3px; width: 19px; height: 19px; }
+  .cal-agora { gap: var(--e3); padding-left: 0; }
+  .cal-agora svg { width: 38px; height: 38px; }
+  .cal-agora strong { font-size: 20px; }
+  .cal-dica { padding-left: var(--e1); }
+  .cal-nota { margin-top: var(--e3); }
+  /* As três conquistas lado a lado */
+  .conquistas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linha); }
+  .conquista { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--e1); padding: var(--e4) 0; border: 0; text-align: center; }
+  .conquista svg { width: 30px; height: 30px; }
 }
 
 /* Rodapé: menu em linhas grandes; a fita da marca desce no item apontado */
@@ -429,63 +430,152 @@ html.js:not(.estatico) .cine-progresso {
 /* ═══ Desvendando a Bíblia ═══ */
 [hidden] { display: none !important; }
 .marca-logo { height: 30px; }
-.secao[data-secao="leitura"] h2, .secao[data-secao="proverbios"] h2 { max-width: 20ch; margin-bottom: var(--e7); }
+.link--acao { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* Leitor: a fita vermelha mostra em que parte da leitura a pessoa está */
-.leitor-historias { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linha-forte); }
-.leitor button { font: 500 17px/1.3 var(--fonte-texto); color: var(--texto-2); background: none; border: 0; text-align: left; cursor: pointer; min-height: 48px; transition: color var(--rapido) var(--ease); }
-.leitor button:hover, .leitor button[aria-pressed="true"] { color: var(--texto); }
-.leitor-historias button { padding: var(--e4) var(--e5) var(--e4) 0; margin-bottom: -1px; border-bottom: 2px solid transparent; }
+/* Abertura: a copy ocupa a mesa escura abaixo e à esquerda da Bíblia */
+.momento--primeiro { width: min(640px, calc(100% - 2 * var(--gutter))); bottom: clamp(40px, 8svh, 88px); }
+.momento--primeiro h1 { font-size: clamp(33px, 4.5vw, 68px); max-width: 15ch; margin-bottom: var(--e4); }
+.momento--primeiro .apoio { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; max-width: 54ch; margin-bottom: var(--e5); }
+.momento--primeiro .acoes { gap: var(--e3) var(--e5); }
+.momento .nota-gratis { margin: var(--e3) 0 0; font-size: 15px; color: var(--texto-2); }
+
+/* Leitura: história, cena, pergunta e abas trocam juntas */
+.secao[data-secao="leitura"] { padding-top: var(--e6); }
+.leitor button { font: 500 17px/1.3 var(--fonte-texto); color: var(--texto-2); background: none; border: 0; cursor: pointer; min-height: 48px; transition: color var(--rapido) var(--ease); }
+.leitor button:hover, .leitor button:is([aria-pressed="true"], [aria-selected="true"]) { color: var(--texto); }
+.leitor-historias { position: relative; z-index: 1; display: flex; gap: var(--e6); }
+.leitor-historias button { padding: var(--e3) 0; text-align: left; border-bottom: 2px solid transparent; }
 .leitor-historias button[aria-pressed="true"] { border-color: var(--acento); }
-.leitor-historias small { display: block; font-size: 15px; font-weight: 400; color: var(--texto-3); margin-top: var(--e1); }
-.leitor-livro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 10fr); gap: var(--e7); padding-top: var(--e7); }
-.leitor-partes { display: grid; align-content: start; gap: var(--e1); }
-.leitor-partes button { position: relative; padding: var(--e3) 0 var(--e3) var(--e6); }
-.leitor-partes button::before {
-  content: ""; position: absolute; left: 0; top: 8px; width: 12px; height: 36px; background: var(--fita);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform: scaleY(0); transform-origin: top; transition: transform 320ms var(--ease);
+html:not(.js) :is(.leitor-historias, .abas) { display: none; }
+
+.pagina { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e6); align-items: center; }
+.js .pagina:not(.aberta) { display: none; }
+.pagina.trocou > * { animation: chegar 500ms var(--ease); }
+@keyframes chegar { from { opacity: 0; } }
+.leitura-texto { position: relative; z-index: 1; grid-area: 1 / 1; }
+.pagina .ref { margin: 0 0 var(--e2); font-size: 16px; color: var(--acento); }
+.pagina h2 { max-width: 14ch; margin-bottom: var(--e5); }
+.abas { display: flex; flex-wrap: wrap; column-gap: var(--e5); margin-bottom: var(--e4); border-bottom: 1px solid var(--linha-forte); }
+/* A fita vermelha marca a parte aberta */
+.abas button { position: relative; padding: var(--e3) 0 var(--e3) 0; text-align: left; font-size: 16px; }
+.abas button::before {
+  content: ""; position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; background: var(--fita);
+  transform: scaleX(0); transform-origin: left; transition: transform 320ms var(--ease);
 }
-.leitor-partes button[aria-pressed="true"]::before { transform: none; }
-/* Todas as páginas ocupam a mesma área: trocar não empurra o resto da tela */
-.js .leitor-paginas, .js .pagina { display: grid; }
-.js .pagina { grid-area: 1 / 1; }
+.abas button[aria-selected="true"]::before { transform: none; }
+.js .partes { display: grid; }
 .js .parte { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 240ms var(--ease); }
-.js .pagina.aberta .parte.aberta { visibility: visible; opacity: 1; }
-/* Cena da história: surge devagar ao lado do texto quando a história é escolhida */
-.cena { margin: 0; aspect-ratio: 4 / 5; }
-.js .pagina { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); column-gap: var(--e6); }
-.js .cena { grid-area: 1 / 2; align-self: start; margin: calc(-1 * var(--e7)) -4vw calc(-1 * var(--e7)) 0; opacity: 0; visibility: hidden; transform: scale(1.04); transition: opacity 500ms var(--ease), transform 500ms var(--ease), visibility 0s 500ms; }
-.js .pagina.aberta .cena { opacity: 1; visibility: visible; transform: none; transition: opacity 1100ms ease-out, transform 1600ms var(--ease), visibility 0s; }
-@media (max-width: 1000px) {
-  .cena { aspect-ratio: 1; }
-  .js .pagina { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .js .cena { grid-area: 1 / 1; justify-self: center; width: min(100%, 520px); margin: calc(-1 * var(--e5)) 0 0; }
-  .js .pagina .parte { grid-area: 2 / 1; }
+.js .parte.aberta { visibility: visible; opacity: 1; }
+.js .parte h3 { display: none; }
+.parte p, .parte li { font-size: clamp(17px, 1.3vw, 20px); max-width: 52ch; color: var(--texto); }
+.parte p:last-child { margin-bottom: 0; }
+.parte ul { list-style: none; margin: 0; padding: 0; }
+.parte li { padding: var(--e3) 0; border-bottom: 1px solid var(--linha); }
+.parte li:last-child { border: 0; }
+
+/* Cena: a máscara fica na moldura, então as bordas seguem dissolvidas enquanto a câmera se aproxima */
+.cena {
+  grid-area: 1 / 2; margin: calc(-1 * var(--e8)) 0 0; width: min(100%, 70svh); justify-self: end; aspect-ratio: 4 / 5; overflow: hidden;
+  --esq: 26%; --dir: 12%; --alto: 14%; --base: 22%;
 }
-.pagina h3 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: var(--e4); }
-.pagina p, .pagina li { font-size: clamp(17px, 1.3vw, 20px); max-width: 58ch; color: var(--texto-2); }
-.pagina .ensino { font-family: var(--fonte-titulo); font-size: clamp(21px, 1.9vw, 28px); line-height: 1.4; color: var(--texto); max-width: 34ch; }
-.pagina ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
-.pagina li { padding: var(--e4) 0; border-bottom: 1px solid var(--linha); color: var(--texto); }
+.cena, .trilha-foto {
+  --m1: linear-gradient(to right, transparent, color-mix(in srgb, var(--mascara) 9%, transparent) calc(var(--esq) * .2), color-mix(in srgb, var(--mascara) 34%, transparent) calc(var(--esq) * .42), color-mix(in srgb, var(--mascara) 76%, transparent) calc(var(--esq) * .7), var(--mascara) var(--esq));
+  --m2: linear-gradient(to left, transparent, color-mix(in srgb, var(--mascara) 9%, transparent) calc(var(--dir) * .2), color-mix(in srgb, var(--mascara) 34%, transparent) calc(var(--dir) * .42), color-mix(in srgb, var(--mascara) 76%, transparent) calc(var(--dir) * .7), var(--mascara) var(--dir));
+  --m3: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--mascara) 9%, transparent) calc(var(--alto) * .2), color-mix(in srgb, var(--mascara) 34%, transparent) calc(var(--alto) * .42), color-mix(in srgb, var(--mascara) 76%, transparent) calc(var(--alto) * .7), var(--mascara) var(--alto));
+  --m4: linear-gradient(to top, transparent, color-mix(in srgb, var(--mascara) 9%, transparent) calc(var(--base) * .2), color-mix(in srgb, var(--mascara) 34%, transparent) calc(var(--base) * .42), color-mix(in srgb, var(--mascara) 76%, transparent) calc(var(--base) * .7), var(--mascara) var(--base));
+  -webkit-mask-image: var(--m1), var(--m2), var(--m3), var(--m4); mask-image: var(--m1), var(--m2), var(--m3), var(--m4);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.pagina[data-historia="mar"] .cena { --esq: 34%; --dir: 26%; --alto: 38%; --base: 30%; } /* céu claro pede fusão mais longa */
+.camera { position: relative; height: 100%; }
+.camera img { width: 100%; height: 100%; object-fit: cover; }
+/* Davi: do vale inteiro até os dois personagens, em quatro segundos, uma vez. O estado final é o padrão. */
+.pagina[data-historia="davi"] .camera { transform: scale(1.12); transform-origin: 51% 72%; transition: transform 4s cubic-bezier(.4, 0, .25, 1); }
+.poeira {
+  position: absolute; inset: 0; background: url("assets/img/davi-poeira.webp") center / 100% 100%; mix-blend-mode: screen; opacity: .34;
+  transform: translate(3.5%, -1%); transition: transform 4s cubic-bezier(.3, 0, .3, 1), opacity 4s ease-out;
+  /* só o ar iluminado: fora de Davi e de Golias */
+  -webkit-mask-image: radial-gradient(ellipse 17% 12% at 20% 33%, var(--mascara), transparent), radial-gradient(ellipse 9% 12% at 50% 27%, var(--mascara), transparent), radial-gradient(ellipse 12% 11% at 87% 38%, var(--mascara), transparent);
+  mask-image: radial-gradient(ellipse 17% 12% at 20% 33%, var(--mascara), transparent), radial-gradient(ellipse 9% 12% at 50% 27%, var(--mascara), transparent), radial-gradient(ellipse 12% 11% at 87% 38%, var(--mascara), transparent);
+}
+.js:not(.estatico) .cena.espera .camera { transform: none; }
+.js:not(.estatico) .cena.espera .poeira { transform: translate(-3.5%, 1%); opacity: .12; }
 
-/* Provérbios: o versículo é a imagem da seção */
-.proverbios { list-style: none; margin: 0 0 var(--e6); padding: 0; }
-.proverbio { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--e3) var(--e6); padding: var(--e7) 0; border-top: 1px solid var(--linha); }
-.proverbio .ref { color: var(--texto-3); font-size: 16px; padding-top: var(--e2); }
-.proverbio blockquote { margin: 0 0 var(--e5); font-family: var(--fonte-titulo); font-size: clamp(25px, 2.7vw, 42px); line-height: 1.22; max-width: 27ch; text-wrap: balance; }
-/* Lê-se em ordem: versículo, o que ensina, como aplicar */
-.proverbio .licao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e5) var(--e7); }
-.proverbio .hoje { margin: 0; max-width: 52ch; }
-.proverbio .hoje span { display: block; color: var(--acento); margin-bottom: var(--e1); }
+.reflexao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e3) var(--e6); margin-top: var(--e6); padding-top: var(--e5); border-top: 1px solid var(--linha); }
+.reflexao h3 { font-size: clamp(22px, 2vw, 30px); margin: 0; }
+.reflexao p { margin: 0; max-width: 56ch; }
+.reflexao span { color: var(--texto); }
 
-.valor { font-family: var(--fonte-titulo); font-size: clamp(52px, 7vw, 104px); line-height: 1; color: var(--texto); margin: 0; font-variant-numeric: lining-nums; white-space: nowrap; }
+/* Amanhã: trilhas, provérbio e calendário no mesmo bloco */
+.amanha-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e3) var(--e6); align-items: end; }
+.amanha-cabeca h2, .amanha-cabeca p { margin: 0; }
+.amanha-cabeca p { max-width: 56ch; }
+.trilhas-chamada { margin: var(--e6) 0 var(--e4); font-size: 18px; color: var(--texto); }
+.trilhas-chamada span { color: var(--texto-2); }
+.trilhas { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5) var(--e6); }
+.trilha { display: block; text-decoration: none; }
+.trilha-foto { display: block; aspect-ratio: 3 / 2; overflow: hidden; --esq: 12%; --dir: 12%; --alto: 14%; --base: 34%; }
+.trilha-foto img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) saturate(.95) sepia(.34); transition: filter var(--medio) var(--ease); }
+.trilha:hover img { filter: brightness(.95) saturate(1) sepia(.22); }
+.trilha-texto { position: relative; display: block; margin-top: calc(-1 * var(--e5)); }
+.trilha strong { display: block; font: 400 clamp(22px, 1.9vw, 28px)/1.2 var(--fonte-titulo); color: var(--texto); }
+.trilha:hover strong { color: var(--acento); }
+.trilha-exemplo { display: block; margin: var(--e1) 0; color: var(--acento); }
+.trilha-exemplo small { font-size: 15px; color: var(--texto-3); white-space: nowrap; }
+.trilha-linha { display: block; font-size: 16px; line-height: 1.5; color: var(--texto-2); }
+
+.proverbio { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--e4) var(--e7); align-items: center; margin: var(--e7) 0; padding: var(--e6) 0; border-block: 1px solid var(--linha); }
+.proverbio figure, .proverbio blockquote { margin: 0; }
+.proverbio blockquote { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.5vw, 38px); line-height: 1.22; max-width: 27ch; text-wrap: balance; }
+.proverbio figcaption { margin-top: var(--e2); font-size: 16px; color: var(--texto-3); }
+.proverbio p { margin: 0 0 var(--e1); color: var(--texto); }
+.cal-cabeca h3 { font-size: clamp(24px, 2.3vw, 34px); }
+.cal-cabeca p { margin: 0; }
+
+/* Oferta */
+.oferta-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--e5) var(--e8); align-items: end; }
+.oferta-grade h2 { margin-bottom: var(--e4); }
+.oferta-grade p { max-width: 50ch; }
+.oferta-grade > div > p:last-child { margin-bottom: 0; }
+.valor { font-family: var(--fonte-titulo); font-size: clamp(50px, 6vw, 88px); line-height: 1; color: var(--texto); margin: 0 0 var(--e5); font-variant-numeric: lining-nums; white-space: nowrap; }
 .valor span { font: 400 18px/1 var(--fonte-texto); color: var(--texto-2); }
+.oferta-nota { margin-top: var(--e4); font-size: 15px; }
 
+@media (max-width: 860px) {
+  .pagina, .reflexao, .amanha-cabeca, .proverbio, .oferta-grade { grid-template-columns: minmax(0, 1fr); }
+  .leitura-texto { grid-area: auto; }
+  /* No celular a cena vem antes da pergunta, e a base do vale termina atrás do título */
+  .cena { grid-area: auto; justify-self: center; width: min(100vw, 48svh); margin: calc(-1 * var(--e5)) calc(-1 * var(--gutter)) 0; --esq: 14%; --dir: 14%; --base: 24%; }
+  .pagina { gap: 0; }
+  .leitura-texto { margin-top: calc(-1 * var(--e7)); }
+  .pagina h2 { max-width: 18ch; }
+}
 @media (max-width: 760px) {
+  :root { --secao-y: 40px; }
   .marca-logo { height: 24px; }
-  .leitor-historias, .leitor-livro, .proverbio, .proverbio .licao { grid-template-columns: minmax(0, 1fr); }
-  .leitor-historias { border-bottom: 0; }
-  .leitor-historias button { padding: var(--e3) 0; margin: 0; border-bottom: 1px solid var(--linha); }
-  .leitor-historias button[aria-pressed="true"] { border-color: var(--acento); }
-  .leitor-livro { gap: var(--e6); padding-top: var(--e5); }
+  .momento--primeiro { width: auto; bottom: clamp(32px, 5svh, 56px); }
+  .momento--primeiro h1 { max-width: none; font-size: clamp(30px, 8.6vw, 38px); margin-bottom: var(--e3); }
+  .momento--primeiro .apoio { margin-bottom: var(--e4); }
+  .momento--primeiro .acoes { gap: var(--e1) var(--e5); }
+  .momento .nota-gratis { margin-top: var(--e1); }
+  .secao h2 { margin-bottom: var(--e4); }
+  .secao[data-secao="leitura"] { padding-top: var(--e4); }
+  .leitor-historias { gap: var(--e3); justify-content: space-between; }
+  .leitor-historias button { flex: 0 1 auto; font-size: 15px; }
+  .abas { display: grid; border: 0; }
+  .abas button { padding: var(--e3) 0 var(--e3) var(--e5); font-size: 17px; border-bottom: 1px solid var(--linha); }
+  .abas button::before { top: 0; bottom: auto; width: 10px; height: 32px; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); transform: scaleY(0); transform-origin: top; }
+  .reflexao { margin-top: var(--e5); }
+  .trilhas-chamada { margin: var(--e5) 0 var(--e3); }
+  .trilhas { grid-template-columns: minmax(0, 1fr); gap: var(--e4); }
+  .trilha { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); align-items: center; }
+  .trilha-foto { height: 100%; min-height: 148px; aspect-ratio: auto; margin-left: calc(-1 * var(--gutter)); --esq: 6%; --dir: 34%; --alto: 16%; --base: 16%; }
+  .trilha-texto { margin: 0; }
+  .trilha-exemplo small { display: block; }
+  .proverbio { margin: var(--e6) 0; padding: var(--e5) 0; }
+  .perguntas-grade { gap: var(--e4); }
+  .pergunta summary { padding: var(--e4) 0; }
+  .rodape { padding-block: 40px var(--e5); }
+  .rodape-topo { gap: var(--e5); }
+  .rodape-base { margin-top: var(--e5); }
 }
